@@ -1,0 +1,66 @@
+/* 教師手冊（各級 tm/index.html）新版外觀：只改樣式，內容與程式不動。
+   做法：先改這一頁自己的配色變數（綠、黃、底色、卡片、線條），再補上黃色頂列、米白立體卡片、草地背景。
+   圖檔共用 ui/kit/（使用者拆解好的素材）。 */
+:root{
+  --g:#2fa02a; --g2:#1f7a18; --g3:#e9f7df; --y:#ffd23c; --y2:#fff3c4; --ink:#3b2a12; --mut:#7a5a2a;
+  --bg:transparent; --card:#fffdf6; --line:#f0e2b8; --sh:0 4px 0 #e3cfa0,0 10px 16px rgba(90,110,40,.16);
+  --sis-font:"Nunito","Baloo 2","Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+html,body{font-family:var(--sis-font)}
+html{background:#a5e4fb}
+body{background:#a5e4fb url(kit/backgrounds/learning-landscape.webp) center bottom/cover no-repeat fixed}
+@media (max-aspect-ratio:1/1){body{background-image:url(kit/backgrounds/learning-portrait.webp)}}
+
+/* 頂列：黃色底板、綠色字、綠色膠囊按鈕 */
+#top{background:linear-gradient(#fff07a 0,#ffe24a 38%,#ffd22e 100%);color:#17752a;box-shadow:inset 0 -3px 0 rgba(240,170,0,.35),0 4px 0 #e8b400,0 9px 16px rgba(150,110,0,.22);
+  border-radius:0 0 22px 22px;margin:0 6px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+#top .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(#5ccb48,#2f9e25);color:#fff;border:3px solid #fff;box-shadow:0 3px 0 #1f7a18;transform:rotate(-6deg)}
+#top .tt b{color:#17752a;font-weight:900;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+#top .tt small{color:#6b5a1a;opacity:1;font-weight:700}
+.tb{height:40px;min-width:40px;padding:0 14px;border-radius:999px;background:linear-gradient(#5ccb48,#2f9e25);color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 0 #1f7a18,0 5px 8px rgba(30,90,20,.2);font-weight:900;text-shadow:0 1px 0 rgba(0,60,0,.3)}
+.tb.on{background:linear-gradient(#fffef2,#fff1b8);color:#1f6a17;box-shadow:0 3px 0 #d9b93c;text-shadow:none}
+#top #bk{background:url(kit/controls/back.webp) center/contain no-repeat;border:0;box-shadow:none;font-size:0;color:transparent;width:46px;height:46px;padding:0;filter:drop-shadow(0 2px 2px rgba(120,80,0,.3))}
+
+/* 首頁的橫幅與級別卡 */
+.hero,.vh{border:3px solid #fff;box-shadow:0 5px 0 rgba(60,50,10,.16),0 12px 18px rgba(60,80,20,.2)}
+.lv{border:3px solid #fff;box-shadow:0 5px 0 rgba(60,50,10,.16),0 12px 18px rgba(60,80,20,.2)}
+.lv:hover{transform:translateY(-3px)}
+
+/* 左側目錄 */
+.side{background:rgba(255,253,243,.94);border-right:0;border-radius:0 22px 22px 0;box-shadow:0 4px 0 #e3cfa0,0 10px 16px rgba(90,110,40,.14);margin:10px 0}
+.side h4{color:#7a5a2a;font-weight:900}
+.si{border-radius:14px;font-weight:700;color:#3b2a12}
+.si:hover{background:#fff3c4}
+.si.on{background:linear-gradient(#5ccb48,#2f9e25);color:#fff;box-shadow:0 3px 0 #1f7a18}
+.si .no{border-radius:11px;background:#fff3c4;color:#6b4e00;font-weight:900}
+.srch input{border:2px solid #f0d98c;border-radius:999px;font-family:var(--sis-font)}
+.srch input:focus{border-color:#ff8a00}
+
+/* 內容區的卡片 */
+.cc,.gi,.ch,.card{background:linear-gradient(#fffdf6,#fdf2da);border:3px solid #fff;box-shadow:0 4px 0 #e3cfa0,0 10px 16px rgba(90,110,40,.16)}
+.cc{border-radius:22px;transition:transform .12s}
+.cc:hover{border-color:#fff;transform:translateY(-3px)}
+.cc .num,.ch .num{border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.14);transform:rotate(-6deg);background:#2a78d6}
+.cg > .cc:nth-child(4n+2) .num{background:#eb6834;transform:rotate(5deg)}
+.cg > .cc:nth-child(4n+3) .num{background:#1baf7a}
+.cg > .cc:nth-child(4n) .num{background:#6250d6;transform:rotate(5deg)}
+.cc .ti,.ch h2,.card .hd h3{font-weight:900;color:#4a2a10}
+.sh2{font-weight:900;color:#4a2a10;background:rgba(255,253,243,.92);border-radius:999px;padding:3px 14px 3px 10px;width:fit-content;box-shadow:0 2px 0 rgba(120,150,60,.25)}
+.sh2:before{background:#ff9a3c}
+.gi{border-radius:18px}
+.nb{border-radius:999px;background:linear-gradient(#ffffff,#fff2cc);color:#4a3a14;box-shadow:0 0 0 2px #f0d98c inset,0 3px 0 #dcc57c;font-weight:900}
+.chip{background:#fff3c4;color:#6b4e00;border:1px solid #f0d98c}
+.flow{border:3px solid #fff;border-radius:18px;box-shadow:0 4px 0 #e3cfa0,0 10px 16px rgba(90,110,40,.14)}
+.card{border-radius:22px}
+.card .hd{border-bottom:2px solid #f3e6c2}
+.card .hd .ic{border:3px solid #fff;border-radius:13px;box-shadow:0 2px 0 rgba(0,0,0,.14);transform:rotate(-6deg)}
+
+/* 選取框：和其他頁面同一套（貼著按鈕自己的邊） */
+@media (hover:hover){:is(button,a[href],.cc,.lv,.si,.gi):not(:disabled):hover{outline:4px solid #ff8a00;outline-offset:-4px}}
+:is(button,a[href],.cc,.lv,.si,.gi,input):focus-visible{outline:5px solid #ff6a00;outline-offset:-5px}
+#top :is(button,a):is(:hover,:focus-visible,:active){outline:0}
+
+/* 頁面原本把 html、body 的高度鎖成一個畫面高，往下捲超過一個畫面後，頂列就不再固定、背景也斷掉。改成隨內容長高。 */
+html,body{height:auto;min-height:100%}
+body{min-height:100vh}
+#top{position:sticky;top:0;z-index:50}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 78">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#ffe9a6"/></linearGradient>
+<path id="p" d="M40 53 Q200 26 360 53"/></defs>
+<path d="M4 30 L44 22 L44 58 L4 70 L18 49 Z" fill="#f1cf7a"/><path d="M396 30 L356 22 L356 58 L396 70 L382 49 Z" fill="#f1cf7a"/>
+<path d="M30 24 Q200 -6 370 24 L370 62 Q200 32 30 62 Z" fill="url(#g)" stroke="#f3d27c" stroke-width="2.5"/>
+<path d="M30 62 Q200 32 370 62" fill="none" stroke="#e2b955" stroke-width="3" opacity=".7"/>
+<text font-family="Nunito,'Baloo 2','Arial Rounded MT Bold','Segoe UI',Arial,sans-serif" font-weight="900" font-size="31" fill="#2f8a1f" text-anchor="middle" letter-spacing=".5"><textPath href="#p" startOffset="50%">Select a Level</textPath></text>
+</svg>

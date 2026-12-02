@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" preserveAspectRatio="none">
+<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#fff1d2"/></radialGradient>
+<filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#6a7a20" flood-opacity=".28"/></filter></defs>
+<path filter="url(#s)" fill="url(#g)" d="M150 250 C60 250 20 330 60 400 C0 450 0 560 80 600 C70 700 170 770 280 740 C360 790 640 790 720 740 C830 770 930 700 920 600 C1000 560 1000 450 940 400 C980 330 940 250 850 250 C850 140 740 90 650 130 C600 40 400 40 350 130 C260 90 150 140 150 250 Z"/>
+<g fill="#ffd93a"><path d="M118 196 l-52 -34 12 -18 52 34z"/><path d="M150 150 l-30 -52 19 -11 30 52z"/><path d="M882 196 l52 -34 -12 -18 -52 34z"/><path d="M850 150 l30 -52 -19 -11 -30 52z"/></g>
+</svg>
