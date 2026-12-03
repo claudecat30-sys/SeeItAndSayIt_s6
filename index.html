@@ -1,4 +1,54 @@
-<!DOCTYPE html><html lang="zh-TW"><head><script>/* SIS_DIRECT：直接打開這一級的網址時，登入後直接進 S6 課本選單 */(function(){try{var nt=(performance.getEntriesByType('navigation')[0]||{}).type||'';if(window.top!==window||/[?&]sis=/.test(location.search)||nt!=='navigate')return;var R=document.documentElement,LV='S6',st=document.createElement('style');st.textContent='html.sis-direct:not(.sis-lock)>body>*:not(#sisLogin):not(#sisShell){visibility:hidden!important}';document.head.appendChild(st);R.classList.add('sis-direct');var n=0,clicked=false,done=function(){clearInterval(t);R.classList.remove('sis-direct')},t=setInterval(function(){try{if(R.classList.contains('sis-shell'))return done();if(document.readyState==='loading'||R.classList.contains('sis-lock'))return;if(!clicked){if(!window.SIS_TOK){if(++n>100)done();return}var a=document.querySelector('body>.g a[href="'+LV+'/index.html"]');if(!a)return done();clicked=true;n=0;a.click();return}if(++n>120)done()}catch(e){done()}},50)}catch(e){}})();</script><!--SIS_LOGIN--><script src="login.js?v=20261207j"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>See It and Say It S1–S6 繁體版</title>
+<!DOCTYPE html><html lang="zh-TW"><head><script>/* SIS_DIRECT：直接打開這一級的網址時，登入後直接進 S6 課本選單；總選單左上角有關閉課程鍵 */(function () {
+    try {
+      if (window.top !== window) return;
+      var LV = 'S6', R = document.documentElement, SS = null; try { SS = window.sessionStorage; } catch (e) {}
+      var nt = ''; try { nt = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) {}
+      var q = location.search, direct = false;
+      if (nt === 'navigate') { direct = !/[?&]menu(=|&|$)/.test(q) && !/[?&]sis=/.test(q); try { if (direct) SS.setItem('sis_direct', '1'); else SS.removeItem('sis_direct'); } catch (e) {} }
+      else { try { direct = SS.getItem('sis_direct') === '1'; } catch (e) {} }
+      var st = document.createElement('style');
+      st.textContent = 'html.sis-direct:not(.sis-lock)>body>*:not(#sisLogin):not(#sisShell):not(.sis-pop){visibility:hidden!important}' +
+        '#sisClose{display:none!important}' +
+        '#sisCloseL{position:fixed;left:calc(clamp(8px,1.6vw,20px) + env(safe-area-inset-left));top:calc(clamp(8px,1.6vh,18px) + env(safe-area-inset-top));z-index:20;width:clamp(42px,6.4vh,58px);height:clamp(42px,6.4vh,58px);border-radius:30%;border:4px solid #fff;background:linear-gradient(#ff6a3d,#e0321a);color:#fff;font-size:clamp(20px,3.2vh,28px);font-weight:900;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 5px 0 #a82008,0 10px 16px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent}' +
+        '#sisCloseL:active{transform:translateY(4px);box-shadow:0 1px 0 #a82008}';
+      document.head.appendChild(st);
+      var isFs = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+      var doClose = function () {
+        try { localStorage.setItem('dino_nofs', '1'); } catch (x) {}
+        try { if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (x) {}
+        try { sessionStorage.removeItem('sis_auth'); localStorage.removeItem('sis_auth'); sessionStorage.removeItem('sis_shell_url'); window.name = String(window.name).replace(/\s*sis_auth_ok/g, ''); } catch (x) {}
+        try { window.close(); } catch (x) {}
+        setTimeout(function () { location.replace(location.pathname + (direct ? '' : '?menu=1')); }, 250);
+      };
+      var ask = function () {
+        if (document.querySelector('.sis-pop')) return;
+        var d = document.createElement('div'); d.className = 'sis-pop'; d.setAttribute('data-nosay', '1'); d.style.cssText = 'z-index:2147482000;visibility:visible!important';
+        d.innerHTML = '<div class="bx"><h3>要關閉課程嗎？</h3><div>會離開全螢幕並登出，下次要重新登入。</div><div class="row"><button type="button" class="gray" data-k="0">取消</button><button type="button" data-k="1">關閉課程</button></div></div>';
+        d.addEventListener('click', function (e) { var k = e.target.closest ? e.target.closest('[data-k]') : null; if (!k && e.target !== d) return; d.remove(); if (k && k.getAttribute('data-k') === '1') doClose(); });
+        document.body.appendChild(d);
+      };
+      /* 總選單左上角的「關閉課程」鍵 */
+      var addBtn = function () { if (document.getElementById('sisCloseL') || !document.querySelector('body>.g')) return; var b = document.createElement('button'); b.type = 'button'; b.id = 'sisCloseL'; b.title = '關閉課程'; b.setAttribute('aria-label', '關閉課程'); b.textContent = '✕'; b.onclick = ask; document.body.appendChild(b); };
+      if (document.readyState !== 'loading') addBtn(); else document.addEventListener('DOMContentLoaded', addBtn);
+      if (!direct) return;
+      /* 直接進課本：框架裡的返回鍵（通知外層「回總選單」）改成問要不要關閉課程。這個監聽比 ui/entry.js 的早註冊，所以先收到 */
+      window.addEventListener('message', function (ev) { try { var m = ev.data, f = document.getElementById('sisShell'); if (m && m.sis === 'home' && f && ev.source === f.contentWindow) { ev.stopImmediatePropagation(); ask(); } } catch (e) {} }, true);
+      /* 把框架裡課本選單的返回鍵（◀）換成關閉課程的樣子（✕） */
+      setInterval(function () { try { var f = document.getElementById('sisShell'), b = f && f.contentDocument && f.contentDocument.getElementById('cvbk'); if (b && !b.getAttribute('data-sisx')) { b.setAttribute('data-sisx', '1'); b.textContent = '✕'; b.title = '關閉課程'; b.setAttribute('aria-label', '關閉課程'); b.style.background = 'linear-gradient(#ff6a3d,#e0321a)'; b.style.borderColor = '#fff'; } } catch (e) {} }, 400);
+      /* 登入後直接進課本；等待期間先不顯示六本書 */
+      var willRestore = false; try { willRestore = nt !== 'navigate' && !!SS.getItem('sis_shell_url'); } catch (e) {}
+      if (nt !== 'navigate' && !willRestore) return;
+      R.classList.add('sis-direct');
+      var n = 0, clicked = nt !== 'navigate', done = function () { clearInterval(t); R.classList.remove('sis-direct'); }, t = setInterval(function () {
+        try {
+          if (R.classList.contains('sis-shell')) return done();
+          if (document.readyState === 'loading' || R.classList.contains('sis-lock')) return;
+          if (!clicked) { if (!window.SIS_TOK) { if (++n > 100) done(); return; } var a = document.querySelector('body>.g a[href="' + LV + '/index.html"]'); if (!a) return done(); clicked = true; n = 0; a.click(); return; }
+          if (++n > 120) done();
+        } catch (e) { done(); }
+      }, 50);
+    } catch (e) {}
+  })();</script><!--SIS_LOGIN--><script src="login.js?v=20261207j"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>See It and Say It S1–S6 繁體版</title>
 <style>body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#00a383,#006d6a);min-height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;box-sizing:border-box}h1{margin:0;font-size:clamp(26px,5vw,44px)}.g{display:grid;grid-template-columns:repeat(3,minmax(150px,220px));gap:16px}a{background:#fff;color:#0f7f6f;border-radius:20px;padding:22px;text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}a b{display:block;font-size:2.4em}a span{font-weight:700}@media(max-width:560px){.g{grid-template-columns:repeat(2,1fr)}}html,body{height:100%}body{justify-content:center;padding:14px 20px;gap:8px;height:100dvh;min-height:0;overflow:hidden}h1{font-size:clamp(22px,4.2vh,40px);line-height:1.15}.g{--gy:clamp(20px,3.6vh,40px);display:grid;grid-template-columns:repeat(3,auto);gap:var(--gy) clamp(28px,6vw,80px);justify-content:center;align-content:center}a{padding:10px 12px;border-radius:18px;display:flex;flex-direction:column;align-items:center}a img.cv{display:block;height:calc((100dvh - 170px - var(--gy))/2 - 92px);min-height:70px;width:auto;aspect-ratio:935/1260;object-fit:cover;border-radius:10px;margin-bottom:6px;box-shadow:0 4px 12px rgba(0,0,0,.18)}a b{font-size:clamp(18px,3vh,26px);line-height:1.1}a span{font-size:clamp(11px,1.9vh,15px);line-height:1.25}@media(max-aspect-ratio:3/4){.g{grid-template-columns:repeat(2,auto);gap:var(--gy) clamp(20px,8vw,48px)}a img.cv{height:calc((100dvh - 150px - 2*var(--gy))/3 - 86px)}}a.off{position:relative;pointer-events:none;cursor:default}a.off img.cv,a.off b,a.off span{opacity:.45}a.off:after{content:"尚未開放";position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:rgba(34,49,58,.82);color:#fff;font-weight:800;padding:6px 14px;border-radius:20px;font-size:15px;white-space:nowrap}</style><script>/* 全螢幕：換頁後瀏覽器會自動退出，這裡在第一次點擊時回到全螢幕（只在使用者按過「全螢幕」時） */
 (function(){var el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq||window.top!==window)return;
 var on=function(){return !!(document.fullscreenElement||document.webkitFullscreenElement)};
