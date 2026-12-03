@@ -6,6 +6,8 @@
       var q = location.search, direct = false;
       if (nt === 'navigate') { direct = !/[?&]menu(=|&|$)/.test(q) && !/[?&]sis=/.test(q); try { if (direct) SS.setItem('sis_direct', '1'); else SS.removeItem('sis_direct'); } catch (e) {} }
       else { try { direct = SS.getItem('sis_direct') === '1'; } catch (e) {} }
+      /* SIS_HUB：六本書選單只留在總頁（另一個倉庫 SeeItAndSayIt，由 deliver_hub.js 產生）。要顯示六本書選單時（不是直接進這一級），改跳到總頁；通行碼和介面語言一起帶過去，不用重新登入。只在線上生效，本機開檔照舊 */
+      if (!direct && location.hostname === 'claudecat30-sys.github.io') { var hq = ''; try { var sp = new URLSearchParams(q), hp = new URLSearchParams(); if (sp.get('sis')) hp.set('sis', sp.get('sis')); if (sp.get('ui')) hp.set('ui', sp.get('ui')); hq = hp.toString(); } catch (e) {} R.style.visibility = 'hidden'; location.replace('https://claudecat30-sys.github.io/SeeItAndSayIt/' + (hq ? '?' + hq : '')); return; }
       var st = document.createElement('style');
       st.textContent = 'html.sis-direct:not(.sis-lock)>body>*:not(#sisLogin):not(#sisShell):not(.sis-pop){visibility:hidden!important}' +
         '#sisClose{display:none!important}' +
