@@ -90,3 +90,56 @@
   window.addEventListener('hashchange', later);
   document.addEventListener('click', function (ev) { if (ev.target && ev.target.closest && ev.target.closest('.lp4 .rail')) later(); }, true);
 })();
+
+/* 手機直式的動畫配音（我來配音）：動畫釘在標題列下方（樣式在 skin.css 的 B17），
+   每次換到另一句（進入配音頁、念完換下一句、點別句重錄、全部念完）時，把「要錄音的那一句」捲到動畫正下方，
+   句子順序不變。只在換句那一刻對齊，之後使用者自己捲動不會被拉回來。
+   清單最後幾句下面沒有內容可以往上推時，在清單底部補剛好夠用的空白。
+   只在手機直式（直向且寬度不到 600）作用；不讀不寫任何紀錄，也不改頁面內容。 */
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(orientation:portrait) and (max-width:599px)') : null;
+  if (!mq || !window.MutationObserver) return;
+  var lastEl = null, lastKey = '', dubRaf = 0, holdRaf = 0, holdEnd = 0;
+  /* 量出「要錄音的那一句剛好在動畫正下方」時頁面該捲到哪裡；清單下面不夠長就補空白 */
+  function measure(d) {
+    var adl = d.querySelector(':scope > .adl'), adr = d.querySelector(':scope > .adr'); if (!adl || !adr) return null;
+    var t = adr.querySelector(':scope > .ads.on') || adr.querySelector(':scope > .adfin'); if (!t) return null;
+    var top = document.getElementById('top'), th = top ? top.offsetHeight : 0;
+    if (document.documentElement.style.getPropertyValue('--sis-dubtop') !== th + 'px') document.documentElement.style.setProperty('--sis-dubtop', th + 'px');
+    /* 動畫區釘住時，它的下緣在「標題列高度 − 自己上方的留白 ＋ 自己的高度」；要錄音的那句的上緣對到這裡 */
+    var want = Math.max(0, Math.round(t.getBoundingClientRect().top + window.pageYOffset - (th - (parseFloat(getComputedStyle(adl).paddingTop) || 0) + adl.offsetHeight)));
+    var pad = parseFloat(adr.style.paddingBottom) || 0;
+    var need = Math.max(0, Math.ceil(want - (document.documentElement.scrollHeight - pad - window.innerHeight)));
+    if (need !== pad) adr.style.paddingBottom = need ? need + 'px' : '';
+    return { want: want, key: location.hash + '|' + [].indexOf.call(adr.children, t) + '|' + (t.classList.contains('adfin') ? 'f' : 's') };
+  }
+  /* 換句後的 3 秒內版面還在變（補上朗讀鈕、按鈕列換行、頁面自己捲回頂端），這段時間持續對齊；
+     使用者一碰畫面（觸控、滾輪、按鍵）就立刻停止，不和使用者搶捲動 */
+  function hold() {
+    holdRaf = 0;
+    var d = lastEl; if (!d || !d.isConnected || !mq.matches || Date.now() > holdEnd) return;
+    var m = measure(d); if (m && Math.abs(window.pageYOffset - m.want) > 1) window.scrollTo(0, m.want);
+    holdRaf = setTimeout(hold, 40);
+  }
+  function stopHold() { holdEnd = 0; }
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, stopHold, { passive: true, capture: true }); });
+  function dubRun() {
+    dubRaf = 0;
+    var d = document.querySelector('.adub');
+    if (!d) { lastEl = null; lastKey = ''; holdEnd = 0; return; }
+    if (d === lastEl) return;
+    if (!mq.matches || d.classList.contains('anfull')) return;
+    var m = measure(d); if (!m) return;
+    lastEl = d;
+    if (m.key !== lastKey) { lastKey = m.key; holdEnd = Date.now() + 3000; if (!holdRaf) holdRaf = setTimeout(hold, 0); }
+  }
+  /* 用計時器而不是畫面更新的時機：頁面在背景或被遮住時畫面不更新，計時器仍然會跑 */
+  function dubKick() { if (!dubRaf) dubRaf = setTimeout(dubRun, 30); }
+  /* 另外每 0.7 秒看一次（只比對配音頁有沒有換過，很輕）：補上載入當下尺寸還沒定、沒被上面偵測到的情況 */
+  function dubStart() { new MutationObserver(dubKick).observe(document.body, { childList: true, subtree: true }); setInterval(dubKick, 700); dubKick(); }
+  var re = function () { lastEl = null; dubKick(); };
+  if (mq.addEventListener) mq.addEventListener('change', re); else if (mq.addListener) mq.addListener(re);
+  /* 畫面尺寸或方向在載入後才定下來的情況（轉向、瀏覽器列收合）：重新判斷一次 */
+  window.addEventListener('resize', re); window.addEventListener('orientationchange', re); window.addEventListener('load', re);
+  if (document.body) dubStart(); else document.addEventListener('DOMContentLoaded', dubStart);
+})();

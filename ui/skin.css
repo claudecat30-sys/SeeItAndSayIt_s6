@@ -2659,6 +2659,18 @@ html body:not(#v_) .adfin > div.row{margin-top:12px !important}
 html body:not(#v_) .adfin > div.row > .btn{flex:0 0 auto;max-width:100%;white-space:nowrap}
 html body:not(#v_) .adfin > p{margin-top:14px !important}
 
+/* B17 手機直式的動畫配音：整頁一起捲動，念到後面的句子時動畫會被推出畫面，沒辦法邊看畫面邊配音。
+       手機直式時把動畫（連同進度條、完成段數）釘在標題列下方，句子清單在它下面捲動；底色用頁面的天空色蓋住捲過去的句子。
+       底色往上多鋪 120px（墊在標題列後面）：清單很長、捲到底時標題列會跟著頁面滑走，這一段才不會露出捲過去的句子。
+       換句時把要錄音的那句捲到動畫正下方由 ui/back.js 處理（--sis-dubtop 是它量到的標題列高度，沒量到時用 92px）。
+       放大播放（.anfull）不套用；平板、橫式、桌機不套用。 */
+@media (orientation:portrait) and (max-width:599px){
+  html body:not(#v_) .adub:not(.anfull) > .adl{position:sticky !important;top:calc(var(--sis-dubtop,92px) - 120px);z-index:6;margin-top:-120px;padding:120px 0 6px;background:linear-gradient(rgb(165,228,251) calc(100% - 8px),rgba(165,228,251,0))}
+  /* 頁面本體的高度原本固定成一個畫面高，標題列只在這個高度內釘住，清單長的動畫捲到後面時標題列（返回鍵、速度）會滑出畫面。
+     配音頁在手機直式時讓本體跟著內容長高，標題列就一直留在上面。 */
+  html body:not(#v_):has(.adub:not(.anfull)){height:auto !important;min-height:100vh;min-height:100dvh}
+}
+
 /* B11 正式教案上課首頁（直式）：頂列放不下時按鈕會折到第二排，但頂列高度寫死 56px，第二排超出去、被下面的課次卡片蓋住。
        直式時頂列改成照內容長高（只有一排時仍是 56px，和原本一樣），下面的卡片區跟著往下讓。橫式、桌機不套用。 */
 @media (max-aspect-ratio:1/1){
@@ -2721,6 +2733,11 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app .wcard .cf > .cw > .asay{p
 @media (max-aspect-ratio:1/1) and (max-width:699px) and (max-height:720px){
   html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile{padding-top:4px !important;padding-bottom:6px !important;row-gap:2px !important;gap:2px !important}
   html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile b{font-size:15px !important;line-height:1.15 !important;min-height:2.3em !important}
+}
+/* 小平板直拿（寬 560–699、高 800 以上）：也走上面「手機直式」的排法，但卡片高很多，圖示被 104px 的上限卡住，
+   圖示／名稱和播放鍵之間空出一大段。這個範圍把圖示上限放寬，讓圖示吃掉多出來的高度。手機（寬不到 560）不受影響。 */
+@media (max-aspect-ratio:1/1) and (min-width:560px) and (max-width:699px) and (min-height:800px){
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile .ic{max-height:clamp(104px,24vh,260px) !important}
 }
 /* B7 直接壓在天空／草地背景上的說明文字，補上跟內容一樣寬的淺色底，字才不會被背景吃掉 */
 html body:not(#_):not(#__):not(#___):has(> #top) #app > .anhd > div:has(> b),html body:not(#_):not(#__):not(#___):has(> #top) #app > .adub > .adl > .mut,html body:not(#_):not(#__):not(#___):has(> #top) #app > .anall > .row > #anat,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrqz > .wrqh > span,html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axz,html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axcount,html body:not(#_):not(#__):not(#___):has(> #top) #app > .pbody > .psub,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrl > .wrmsg{background:rgba(255,253,243,.92) !important;box-shadow:0 2px 0 rgba(120,150,60,.25);border-radius:18px !important;padding:4px 14px !important;box-sizing:border-box;max-width:100%}
