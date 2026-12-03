@@ -5920,7 +5920,7 @@ function anDub(id){ANFULL=false;document.body.classList.remove('anfon');const a=
    const d3=$('#d3',box);if(d3)d3.onclick=()=>{if(busy)return;segMine(v,s,anKey(id,cur))};
    const d4=$('#d4',box);if(d4)d4.onclick=()=>{const nx=done.findIndex((x,k)=>!x&&k>cur);cur=nx<0?(done.indexOf(false)<0?a.segs.length:done.indexOf(false)):nx;draw()}}
   const fin=$('#fmk',box);if(fin){const nm=()=>{const on=$('#fnm',box).checked;ST.anName=on;const t=$('#fnv',box).value.trim();if(t){ST.name=t;save()}return on?(t||ST.name||''):''};
-   $('#fpv',box).onclick=()=>anPreview(a,v,nm());fin.onclick=()=>anRender(a,nm());$('#frd',box).onclick=async()=>{if(busy)return;if(!(await ask('要清掉這部動畫的錄音，從第 1 段重新錄嗎？','重新配音','取消')))return;stopAll();for(let j=0;j<a.segs.length;j++){delete REC.store[anKey(id,j)];try{await IDB.set('rec:'+anKey(id,j),null)}catch(e){}done[j]=false}cur=0;draw()};$('#fcl',box).onclick=()=>{stopAll();location.hash='#an/'+id}}};}
+   $('#fpv',box).onclick=()=>anPreview(a,v,nm());fin.onclick=()=>anRender(a,nm());$('#frd',box).onclick=async()=>{if(busy)return;if(!(await ask('要清掉這部動畫的錄音，從第 1 段重新錄嗎？','重新配音','取消')))return;stopAll();for(let j=0;j<a.segs.length;j++){delete REC.store[anKey(id,j)];try{await IDB.set('rec:'+anKey(id,j),null)}catch(e){}done[j]=false}cur=0;draw()};$('#fcl',box).onclick=async()=>{if(busy)return;busy=true;stopAll();/* 關閉：清掉這部動畫的錄音，下次再按「我來配音」會回到還沒錄過的畫面 */for(let j=0;j<a.segs.length;j++){delete REC.store[anKey(id,j)];try{await IDB.set('rec:'+anKey(id,j),null)}catch(e){}}location.hash='#an/'+id}}};}
 async function segMine(v,s,key){const b=await REC.load(key);if(!b)return;v.muted=true;v.currentTime=s[0];await v.play().catch(()=>{});REC.playBlob(b);await segPlay(v,s[0],s[1]+.6,true)}
 
 /* 把每段錄音解碼成 buffer */
