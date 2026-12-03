@@ -2367,7 +2367,7 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
 
 /* A1 首頁各區的順序：電腦和平板是「問候 → 書本與閱讀 → 單字句型 → 練習與測驗」，
       之前手機直式把各區改成一般區塊排列，順序設定因此失效，變成單字句型排在書本前面。這裡恢復成和電腦一樣的順序。 */
-@media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .hlay{display:flex !important;flex-direction:column !important;height:auto !important;min-height:0 !important;overflow:visible !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .hlay > *{display:flex !important;flex-direction:column !important;flex:none !important;height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;width:auto !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .hlay > * > *{flex:none !important}
@@ -2412,14 +2412,14 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
 }
 /* iPhone 的瀏覽器沒有網頁全螢幕功能，全螢幕鍵按了沒有反應，在 iPhone 上先收起來，讓出位置給其他按鈕 */
 @supports (-webkit-touch-callout:none){
-  @media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:599px){
+  @media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:430px){
     html body:not(#_):not(#__):not(#___):has(> #top) > #top > .fsbtn{display:none !important}
   }
 }
 /* A5 課本／讀本／作業本的書頁（手機橫放）：原本把兩頁硬塞進三百多像素高的畫面，每頁只剩二百多像素寬，字看不清楚。
       手機上不再整頁塞進畫面：書頁用滿可用的寬度，超出畫面的部分往下捲。
       書頁大小是頁面程式依外框算的（取「寬度一半」和「高度」較小者），這裡只把外框的高度放大，讓程式自己算出較大的書頁，畫筆、點讀位置都會跟著對齊。 */
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app:has(> .bkw){height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;display:block !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app:has(> .bkw) > .bkw{height:auto !important;max-height:none !important;min-height:0 !important;flex:none !important;overflow:visible !important;align-items:flex-start !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app:has(> .bkw) > .bkw > .bk.spread{height:calc((100vw - 213px) * .7) !important;max-height:none !important;min-height:0 !important;flex:1 1 auto !important;align-items:flex-start !important}
@@ -2432,7 +2432,7 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
 /* A6 動畫影片（手機橫放）：原本影片和台詞左右並排，影片只佔一半寬（約 390×220）。
       手機上改成影片在上、盡量放大到畫面高度，按鈕和台詞排在影片下面，往下捲就看得到。
       （配音頁要一邊看畫面一邊按錄音，維持左右並排不動。） */
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app:has(> .anv),html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app:has(> .anall){height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;display:block !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .anv{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important;height:auto !important;max-height:none !important;row-gap:10px !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .anv > *{grid-area:auto !important}
@@ -2443,7 +2443,7 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .anall > .anvid{display:block;width:min(100%,calc((100dvh - 66px) * 16 / 9)) !important;height:auto !important;max-height:none !important;aspect-ratio:16 / 9;margin-left:auto;margin-right:auto}
 }
 /* A7 各清單頁（手機橫放）：和直式一樣不再把全部卡片塞進一個畫面，改成一列六張、可往下捲，卡片上的字放大到看得清楚。 */
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_):not(.cls):has(> #top) #app:not(.recx):has(> .grid > .tile):not(:has(> .hlay)){height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;display:flex !important;flex-direction:column !important;justify-content:flex-start !important;padding-bottom:20px !important}
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_):not(.cls):has(> #top) #app:not(.recx):has(> .grid > .tile):not(:has(> .hlay)) > *{flex:none !important}
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_):not(.cls):has(> #top) #app:not(.recx):has(> .grid > .tile):not(:has(> .hlay)) > .grid{display:grid !important;grid-auto-flow:row !important;grid-auto-columns:auto !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:112px !important;height:auto !important;max-height:none !important;min-height:0 !important;gap:10px !important;margin-bottom:12px;overflow:visible !important}
@@ -2453,13 +2453,13 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_):not(.cls):has(> #top) #app:not(.recx):has(> .grid > .tile):not(:has(> .hlay)) > .card,html body:not(#_):not(#__):not(#___):not(#a_):not(#b_):not(.cls):has(> #top) #app:not(.recx):has(> .grid > .tile):not(:has(> .hlay)) > .card > *{white-space:normal !important;height:auto !important;max-height:none !important;overflow:visible !important;text-overflow:clip !important}
 }
 /* A8 首頁卡片上的字（手機）：原本只有 9px，放大到 12px，放不下就換成兩行 */
-@media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .hlay .tile b{font-size:12px !important;white-space:normal !important;line-height:1.15 !important;overflow:visible !important;text-overflow:clip !important}
 }
 
 /* A9 作業本互動清單、遊戲專區（手機橫放）：原本硬塞進一個畫面，每列只剩 40px 高，作業名稱被切掉、遊戲卡的字只有 9px。
       改成一列三張、高度照內容、可往下捲。 */
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app:has(> .eh > .ehu),html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app:has(> .gzm){height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;display:block !important;padding-bottom:20px !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .eh:has(> .ehu){grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:auto !important;height:auto !important;max-height:none !important;gap:8px !important}
   html body:not(#_):not(#__):not(#___):not(.cls):has(> #top) #app > .eh:has(> .ehu) > .ehhero{grid-column:1 / -1;height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important}
@@ -2500,7 +2500,7 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_).cls:not(.lpcv):has(> #top) #app:has(> .grid > .tile) > .grid > .tile > .ic > img,html body:not(#_):not(#__):not(#___):not(#a_):not(#b_).cls:not(.lpcv):has(> #top) #app:has(> .grid > .tile) > .grid > .tile > .cimg > img{height:100% !important;width:100% !important;object-fit:contain !important}
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_).cls:not(.lpcv):has(> #top) #app:has(> .grid > .tile) > .grid > .tile b{font-size:12px !important;line-height:1.15 !important;white-space:normal !important;height:auto !important;overflow:visible !important}
 }
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_).cls:not(.lpcv):has(> #top) #app:has(> .grid > .tile){height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;display:flex !important;flex-direction:column !important;justify-content:flex-start !important;padding-bottom:20px !important}
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_).cls:not(.lpcv):has(> #top) #app:has(> .grid > .tile) > *{flex:none !important}
   html body:not(#_):not(#__):not(#___):not(#a_):not(#b_).cls:not(.lpcv):has(> #top) #app:has(> .grid > .tile) > .grid{display:grid !important;grid-auto-flow:row !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:minmax(96px,auto) !important;height:auto !important;max-height:none !important;min-height:0 !important;gap:8px !important;margin-bottom:12px;overflow:visible !important}
@@ -2520,7 +2520,7 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
 
 /* A14 上課版（手機橫放）：動畫影片和學生版一樣放大（影片在上、台詞在下）；
       書頁原本只有 136px 寬，改成佔畫面一半寬（跨頁時用滿寬度），高度照比例、可往下捲。 */
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app:has(> .anv),html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app:has(> .anall){height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;display:block !important}
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app > .anv{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important;height:auto !important;max-height:none !important;row-gap:10px !important}
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app > .anv > *{grid-area:auto !important}
@@ -2530,7 +2530,7 @@ html body.lpcv.land:not(#_):not(#__) .lp4:not(.full) > .cvt > #tmr{flex:0 0 auto
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app > .anv > .anlines{max-height:none !important;overflow:visible !important;height:auto !important}
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app > .anall > .anvid{display:block;width:min(100%,calc((100dvh - 66px) * 16 / 9)) !important;height:auto !important;max-height:none !important;aspect-ratio:16 / 9;margin-left:auto;margin-right:auto}
 }
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app:has(> .bkw){height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important}
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app:has(> .bkw) > .bkw{height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;align-items:flex-start !important}
   html body:not(#_):not(#__):not(#___).cls:not(.lpcv):has(> #top) #app:has(> .bkw) > .bkw > .bk.spread{height:calc((100vw - 44px) * .68) !important;max-height:none !important;min-height:0 !important;flex:1 1 auto !important;align-items:flex-start !important}
@@ -2611,10 +2611,10 @@ html body.cv-off:not(#_):has(> #cover):has(> .uicov > .fsbtn) > #top{padding-rig
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile::after{position:static !important;transform:none !important;flex:none !important;margin-top:auto !important}
 }
 /* A18 配音頁：手機橫拿時影片照寬度算會比螢幕還高，改成照螢幕高度算、置中；上課用頁手機直拿時台詞被按鈕擠成一字一行，改成台詞一行、按鈕下一行。 */
-@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{width:min(100%,calc((100vh - 96px) * 16 / 9)) !important;margin-left:auto !important;margin-right:auto !important}
 }
-@supports (height:100dvh){ @media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
+@supports (height:100dvh){ @media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
   html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{width:min(100%,calc((100dvh - 96px) * 16 / 9)) !important}
 } }
 @media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:599px){
