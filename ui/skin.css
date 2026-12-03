@@ -2621,15 +2621,16 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:
 }
 /* B15 六本書總選單：「老師完整版」字樣，放在標題緞帶（Select a Level）正下方、置中，不和緞帶重疊。
        這一列放在米色面板最上面、橫跨所有欄，做得矮、上下間距收小；六張卡片維持原本的大小（不扣 --ch）。 */
-html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(20px,3.5vh,30px)}
-@media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(20px,2.7vh,30px)} }
-@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(17px,5.4vh,22px)} }
-html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:calc(var(--th)*.3 + 1px)}
+html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(40px,7vh,60px)}
+@media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(40px,5.4vh,60px)} }
+@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(34px,10.8vh,44px)} }
+html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:calc(var(--th)*.3 - 4px)}
 @media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:max(4px,calc(var(--th)*.3 + 6px - var(--gy)))} }
 @media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:calc(9px + var(--th)*.1)} }
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;height:var(--rh);min-width:0;margin:0 0 calc(var(--gy)*-.5);white-space:nowrap;font:900 calc(var(--rh)*.5)/1 var(--sis-font);container-type:inline-size}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .tag{display:flex;align-items:center;height:100%;box-sizing:border-box;padding:0 1.1em;border-radius:999px;border:2px solid #fff;color:#fff;background:linear-gradient(#5ccb48,#2f9e25);box-shadow:0 3px 0 #1f7a18;text-shadow:0 1px 0 rgba(0,60,0,.35);font-size:min(calc(var(--rh)*.5),8cqw)}
-@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{margin-bottom:-2px} }
+html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;height:var(--rh);min-width:0;margin:0 0 calc(var(--gy)*-.75);white-space:nowrap;font:900 calc(var(--rh)*.5)/1 var(--sis-font);container-type:inline-size}
+html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .tag{display:flex;align-items:center;height:100%;box-sizing:border-box;padding:0 1.1em;border-radius:999px;border:2px solid #fff;color:#fff;background:linear-gradient(#5ccb48,#2f9e25);box-shadow:0 3px 0 #1f7a18;text-shadow:0 1px 0 rgba(0,60,0,.35);font-size:min(calc(var(--rh)*.5),6.6cqw)}
+html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver.zh .tag{font-size:min(calc(var(--rh)*.5),13cqw)}
+@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{margin-bottom:-2px} html body:not(#v_):has(> .g > .sis-ver) > .g{margin-bottom:calc(var(--rh)*-.5)} }
 /* B15b 六本書總選單的介面語言切換：放在右上角、全螢幕切換鈕的左邊，和它同一排，不蓋到全螢幕鈕也不蓋到標題。
         寬畫面顯示完整文字（English 介面／中文介面）；畫面較窄時只顯示短字（EN／中文），字級跟著寬度收，更窄時拿掉地球圖示；
         直式（手機、平板直拿）標題比較寬，兩側放不下：按鈕排在標題上方那一段留白裡（高度剛好是留白的高度），

@@ -44,7 +44,7 @@
        和各級封面右上角的切換是同一個設定，選了之後各級頁面都跟著換。畫面窄時按鈕只顯示短字（EN／中文）。 */
     var zh = false; try { zh = localStorage.getItem('dino_ui') === 'zh'; } catch (e2) {}
     if (!grid.querySelector('.sis-ver')) {
-      var v = document.createElement('div'); v.className = 'sis-ver';
+      var v = document.createElement('div'); v.className = 'sis-ver' + (zh ? ' zh' : '');
       v.innerHTML = '<span class="tag">' + (zh ? '老師完整版' : 'Teacher Full Version') + '</span>';
       grid.insertBefore(v, grid.firstChild);
     }
