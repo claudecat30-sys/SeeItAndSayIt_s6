@@ -2583,6 +2583,13 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app > p.mut{width:fit-content 
 html body:not(#_):not(#__):not(#___):has(> #top) #app:has(> .big3) > p.mut{align-self:center !important;margin-left:auto !important;margin-right:auto !important;text-align:center}
 /* B4 配音作業頁：影片區原本高度固定、影片只佔中間一條，改成照 16:9 用滿影片區的寬度。 */
 html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:block;width:100% !important;height:auto !important;max-height:none !important;aspect-ratio:16 / 9;object-fit:contain;background:#000;border-radius:12px}
+/* B7 直接壓在天空／草地背景上的說明文字，補上跟內容一樣寬的淺色底，字才不會被背景吃掉 */
+html body:not(#_):not(#__):not(#___):has(> #top) #app > .anhd > div:has(> b),html body:not(#_):not(#__):not(#___):has(> #top) #app > .adub > .adl > .mut,html body:not(#_):not(#__):not(#___):has(> #top) #app > .anall > .row > #anat,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrqz > .wrqh > span,html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axz,html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axcount,html body:not(#_):not(#__):not(#___):has(> #top) #app > .pbody > .psub,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrl > .wrmsg{background:rgba(255,253,243,.92) !important;box-shadow:0 2px 0 rgba(120,150,60,.25);border-radius:18px !important;padding:4px 14px !important;box-sizing:border-box;max-width:100%}
+html body:not(#_):not(#__):not(#___):has(> #top) #app > .adub > .adl > .mut,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrl > .wrmsg{width:fit-content !important;margin-left:auto !important;margin-right:auto !important}
+html body:not(#_):not(#__):not(#___):has(> #top) #app > .pbody > .psub{width:fit-content !important}
+html body:not(#_):not(#__):not(#___):has(> #top) #app > .anhd > div:has(> b){flex:0 1 auto !important}
+html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axz{flex:0 1 auto !important}
+html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axz + .axcount{margin-left:auto !important}
 /* B6 選單之前的頁面（登入、六本書入口、各級封面、選版本頁）的全螢幕切換鈕。
    各級封面／選版本頁：接在右上角「English 介面／中文介面」後面，只放圖示的方形鈕，跟著那一排一起排，不會疊到別的按鈕。
    登入畫面：原本的全螢幕鈕被登入畫面蓋住，提到上面來。 */
