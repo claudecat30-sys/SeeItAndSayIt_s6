@@ -2583,6 +2583,15 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app > p.mut{width:fit-content 
 html body:not(#_):not(#__):not(#___):has(> #top) #app:has(> .big3) > p.mut{align-self:center !important;margin-left:auto !important;margin-right:auto !important;text-align:center}
 /* B4 配音作業頁：影片區原本高度固定、影片只佔中間一條，改成照 16:9 用滿影片區的寬度。 */
 html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:block;width:100% !important;height:auto !important;max-height:none !important;aspect-ratio:16 / 9;object-fit:contain;background:#000;border-radius:12px}
+/* B6 選單之前的頁面（登入、六本書入口、各級封面、選版本頁）的全螢幕切換鈕。
+   各級封面／選版本頁：接在右上角「English 介面／中文介面」後面，只放圖示的方形鈕，跟著那一排一起排，不會疊到別的按鈕。
+   登入畫面：原本的全螢幕鈕被登入畫面蓋住，提到上面來。 */
+html body .uicov > button.fsbtn{font-size:0 !important;width:auto !important;height:auto;align-self:stretch;aspect-ratio:1 / 1;min-width:30px;padding:0 !important;display:flex !important;align-items:center;justify-content:center;flex:none}
+html body .uicov > button.fsbtn::after{content:none !important;display:none !important}
+html body .uicov > button.fsbtn::before{content:"" !important;display:block !important;flex:none;width:56%;height:56%;margin:0 !important;background:url(kit/course/fullscreen.webp) center/contain no-repeat !important;filter:brightness(0) invert(.3)}
+html body .uicov > button.fsbtn.on::before{filter:brightness(0) invert(1)}
+html:not(#_) body:has(> #sisLogin) > #fsb{z-index:2147483001 !important;visibility:visible !important}
+html body.cv-off:not(#_):has(> #cover):has(> .uicov > .fsbtn) > #top{padding-right:calc(var(--lw) + var(--lf)*2.85 + max(16px,var(--sr)) + 4px) !important}
 /* B5 身分選擇頁（四張卡一列）：圖示原本被寬度上限壓到很小。改成圖示吃掉卡片裡文字以外的空間（有上限，四張一樣大），
    名稱和說明不再被壓縮裁切；卡片底部留給播放鍵的空間不變，所以圖示、文字都不會疊到播放鍵。 */
 @media (min-aspect-ratio:1/1) and (min-height:561px){
