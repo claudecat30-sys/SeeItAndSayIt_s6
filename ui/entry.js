@@ -39,6 +39,14 @@
   function ready(f) { if (document.readyState !== 'loading') f(); else document.addEventListener('DOMContentLoaded', f); }
   ready(function () {
     var grid = document.querySelector('body > .g'); if (!grid) return;
+    /* 標題下方的版本列：「老師完整版」字樣 ＋ 介面語言切換（和各級封面右上角的切換是同一個設定，選了之後各級頁面都跟著換） */
+    var zh = false; try { zh = localStorage.getItem('dino_ui') === 'zh'; } catch (e2) {}
+    if (!grid.querySelector('.sis-ver')) {
+      var v = document.createElement('div'); v.className = 'sis-ver';
+      v.innerHTML = '<span class="tag">' + (zh ? '老師完整版' : 'Teacher Full Version') + '</span><span class="lg"><button type="button" data-m="en"' + (zh ? '' : ' class="on"') + '>English 介面</button><button type="button" data-m="zh"' + (zh ? ' class="on"' : '') + '>中文介面</button></span>';
+      [].forEach.call(v.querySelectorAll('button'), function (b) { b.onclick = function () { if (b.classList.contains('on')) return; try { localStorage.setItem('dino_ui', b.dataset.m); } catch (e3) {} location.reload(); }; });
+      grid.insertBefore(v, grid.firstChild);
+    }
     /* 重新整理（或上一頁／下一頁回到這裡）：如果剛才正開著某一級，直接回到那一頁，不用重新從六本書點進去 */
     try {
       var nt = ''; try { nt = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e1) {}
