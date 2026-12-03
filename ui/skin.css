@@ -2605,7 +2605,10 @@ html body.cv-off:not(#_):has(> #cover):has(> .uicov > .fsbtn) > #top{padding-rig
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile{justify-content:center !important}
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile .ic{flex:1 1 0 !important;width:100% !important;max-width:none !important;height:auto !important;min-height:44px !important;max-height:clamp(84px,19vh,200px) !important}
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile b{flex:none !important}
-  html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile small{flex:none !important;overflow:visible !important}
+  html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile small{flex:0 1 auto !important;min-height:0 !important;overflow:hidden !important}
+  /* 播放鍵改成排在卡片內容的最後一列（不再浮在卡片底部上面）：不管裝置的字體多大、說明換成幾行，文字和圖示都不可能疊到播放鍵；空間真的不夠時先縮圖示 */
+  html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile{padding-bottom:clamp(8px,1.6vh,16px) !important}
+  html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile::after{position:static !important;transform:none !important;flex:none !important;margin-top:auto !important}
 }
 /* A18 配音頁：手機橫拿時影片照寬度算會比螢幕還高，改成照螢幕高度算、置中；上課用頁手機直拿時台詞被按鈕擠成一字一行，改成台詞一行、按鈕下一行。 */
 @media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:599px){
