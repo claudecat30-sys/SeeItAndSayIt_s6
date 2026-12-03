@@ -2586,7 +2586,7 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:
 
 /* B12 手機直式：上課用每次課的步驟列原本是一條橫向捲動列，右邊的步驟被切掉一半。
        改成每排四格往下排，全部步驟一次看得到；圖示和分鐘數排同一行以節省高度。 */
-@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:599px){
+@media (orientation:portrait) and (max-width:599px){
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:5px !important;overflow:visible !important;padding:2px 0 6px !important}
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button{display:grid !important;grid-template-columns:auto auto;grid-template-rows:auto 1fr;justify-content:center;align-items:center;column-gap:4px;row-gap:1px;min-width:0 !important;max-width:none !important;width:auto !important;padding:4px 3px 4px !important;border-radius:13px;overflow:hidden}
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > .ti{grid-column:1;grid-row:1;font-size:19px !important;line-height:1.1 !important}
@@ -2594,14 +2594,14 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > small{grid-column:2;grid-row:1;font-size:10.5px !important;white-space:nowrap;line-height:1.1}
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > span:not(.ti){grid-column:1 / -1;grid-row:2;align-self:center;display:block !important;white-space:normal !important;-webkit-line-clamp:unset !important;line-clamp:unset !important;font-size:11.5px !important;line-height:1.15 !important;min-height:2.3em;text-align:center;text-wrap:balance;overflow-wrap:break-word;overflow:visible !important;max-width:100%}
 }
-@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:359px){
+@media (orientation:portrait) and (max-width:359px){
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs{gap:4px !important}
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button{padding:4px 1px 4px !important;column-gap:2px}
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > small{font-size:9.5px !important}
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > span:not(.ti){font-size:10.5px !important}
 }
 /* B12b 手機直式：上課用頂列的課次標題太長時被截成「…」，改成可排兩行 */
-@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:599px){
+@media (orientation:portrait) and (max-width:599px){
   html body.cls:not(#b12_):not(#b12b_):not(#b12c_) > #top > .tt{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.15 !important;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 }
 /* B13 手機直式的角色選擇頁：頂列標題放不下被截成「See It and S…」，改成可排兩行、不截字 */
