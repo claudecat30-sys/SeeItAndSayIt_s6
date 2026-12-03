@@ -39,14 +39,20 @@
   function ready(f) { if (document.readyState !== 'loading') f(); else document.addEventListener('DOMContentLoaded', f); }
   ready(function () {
     var grid = document.querySelector('body > .g'); if (!grid) return;
-    /* 標題下方的版本列：「老師完整版」字樣 ＋ 介面語言切換，同一列置中。
-       和各級封面右上角的切換是同一個設定，選了之後各級頁面都跟著換。（使用者指定切換要放在標題下方，不放右上角） */
+    /* 標題下方的版本列：只放「老師完整版」字樣，置中、貼近標題緞帶（使用者 12/3 最後指定：字樣在標題下方，語言切換在右上角全螢幕鈕旁）。
+       介面語言切換放在右上角、全螢幕切換鈕的左邊（.sis-lg，直接掛在 body 底下，位置固定，不佔版面也不蓋到別的東西）；
+       和各級封面右上角的切換是同一個設定，選了之後各級頁面都跟著換。畫面窄時按鈕只顯示短字（EN／中文）。 */
     var zh = false; try { zh = localStorage.getItem('dino_ui') === 'zh'; } catch (e2) {}
     if (!grid.querySelector('.sis-ver')) {
-      var v = document.createElement('div'); v.className = 'sis-ver'; v.setAttribute('data-nosay', '1');
-      v.innerHTML = '<span class="tag">' + (zh ? '老師完整版' : 'Teacher Full Version') + '</span><span class="lg"><button type="button" data-m="en"' + (zh ? '' : ' class="on"') + '>English 介面</button><button type="button" data-m="zh"' + (zh ? ' class="on"' : '') + '>中文介面</button></span>';
-      [].forEach.call(v.querySelectorAll('button'), function (b) { b.onclick = function () { if (b.classList.contains('on')) return; try { localStorage.setItem('dino_ui', b.dataset.m); } catch (e3) {} location.reload(); }; });
+      var v = document.createElement('div'); v.className = 'sis-ver';
+      v.innerHTML = '<span class="tag">' + (zh ? '老師完整版' : 'Teacher Full Version') + '</span>';
       grid.insertBefore(v, grid.firstChild);
+    }
+    if (!document.querySelector('body > .sis-lg')) {
+      var lg = document.createElement('div'); lg.className = 'sis-lg'; lg.setAttribute('data-nosay', '1');
+      lg.innerHTML = '<button type="button" data-m="en" title="English 介面" aria-label="English 介面"' + (zh ? '' : ' class="on"') + '><span class="l">English 介面</span><span class="s">EN</span></button><button type="button" data-m="zh" title="中文介面" aria-label="中文介面"' + (zh ? ' class="on"' : '') + '><span class="l">中文介面</span><span class="s">中文</span></button>';
+      [].forEach.call(lg.querySelectorAll('button'), function (b) { b.onclick = function () { if (b.classList.contains('on')) return; try { localStorage.setItem('dino_ui', b.dataset.m); } catch (e3) {} location.reload(); }; });
+      document.body.appendChild(lg);
     }
     /* 重新整理（或上一頁／下一頁回到這裡）：如果剛才正開著某一級，直接回到那一頁，不用重新從六本書點進去 */
     try {

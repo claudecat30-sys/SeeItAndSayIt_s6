@@ -2619,24 +2619,39 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:
   html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzstory{line-height:1.55 !important;padding:.55em .9em !important}
   html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzgo{position:sticky;bottom:8px;z-index:2}
 }
-/* html body:not(#v_):has(> .g > .sis-ver)15 六本書總選單：標題（Select a Level 緞帶）下方加一列「老師完整版」字樣與介面語言切換。
-       這一列放在米色面板最上面、橫跨所有欄。六張卡片維持原本的大小（不扣 --ch）；這一列做得矮，
-       面板上緣原本留給緞帶下方的間距、以及這一列和卡片之間的間距都收小，所以整體只多出一點高度。 */
-html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(22px,3.9vh,34px)}
-@media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(22px,3vh,34px)} }
-@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(18px,6vh,24px)} }
-html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:calc(var(--th)*.3 + 3px)}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{margin-bottom:calc(var(--gy)*-.45)}
-@media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:max(4px,calc(var(--th)*.3 + 3px - var(--gy)))} }
-@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:calc(9px + var(--th)*.1)} html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{margin-bottom:-2px} }
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,18px);height:var(--rh);min-width:0;white-space:nowrap;font:900 calc(var(--rh)*.46)/1 var(--sis-font);container-type:inline-size}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver > *{font-size:min(calc(var(--rh)*.46),calc((100cqw - 20px)/28.4))}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .tag{display:flex;align-items:center;height:84%;box-sizing:border-box;padding:0 1.1em;border-radius:999px;border:2px solid #fff;color:#fff;background:linear-gradient(#5ccb48,#2f9e25);box-shadow:0 3px 0 #1f7a18;text-shadow:0 1px 0 rgba(0,60,0,.35)}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .lg{display:flex;align-items:center;gap:.4em;height:84%}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .lg button{display:flex;align-items:center;gap:.35em;height:100%;box-sizing:border-box;margin:0;padding:0 .9em;font:inherit;border-radius:999px;border:2px solid #2f9e25;color:#23791a;background:#fffef4;box-shadow:0 2px 0 #d9b93c;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .lg button.on{background:linear-gradient(#5ccb48,#2f9e25);color:#fff;border-color:#fff;box-shadow:0 2px 0 #1f7a18;cursor:default}
-html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .lg button[data-m="en"]::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19M4.5 6.8h15M4.5 17.2h15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19M4.5 6.8h15M4.5 17.2h15'/%3E%3C/svg%3E") center/contain no-repeat}
-@media (max-width:599px) and (orientation:portrait){ html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{container-type:normal;margin:0 -10px calc(var(--gy)*-.45);gap:4px} html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver > *{font-size:min(calc(var(--rh)*.46),3.15vw)} html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .tag{padding:0 .65em} html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .lg{gap:4px} html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .lg button{padding:0 .55em;gap:.25em} }
+/* B15 六本書總選單：「老師完整版」字樣，放在標題緞帶（Select a Level）正下方、置中，不和緞帶重疊。
+       這一列放在米色面板最上面、橫跨所有欄，做得矮、上下間距收小；六張卡片維持原本的大小（不扣 --ch）。 */
+html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(20px,3.5vh,30px)}
+@media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(20px,2.7vh,30px)} }
+@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver){--rh:clamp(17px,5.4vh,22px)} }
+html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:calc(var(--th)*.3 + 1px)}
+@media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:max(4px,calc(var(--th)*.3 + 6px - var(--gy)))} }
+@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver) > .g{padding-top:calc(9px + var(--th)*.1)} }
+html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;height:var(--rh);min-width:0;margin:0 0 calc(var(--gy)*-.5);white-space:nowrap;font:900 calc(var(--rh)*.5)/1 var(--sis-font);container-type:inline-size}
+html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver .tag{display:flex;align-items:center;height:100%;box-sizing:border-box;padding:0 1.1em;border-radius:999px;border:2px solid #fff;color:#fff;background:linear-gradient(#5ccb48,#2f9e25);box-shadow:0 3px 0 #1f7a18;text-shadow:0 1px 0 rgba(0,60,0,.35);font-size:min(calc(var(--rh)*.5),8cqw)}
+@media (min-aspect-ratio:5/4) and (max-height:460px){ html body:not(#v_):has(> .g > .sis-ver) > .g > .sis-ver{margin-bottom:-2px} }
+/* B15b 六本書總選單的介面語言切換：放在右上角、全螢幕切換鈕的左邊，和它同一排，不蓋到全螢幕鈕也不蓋到標題。
+        寬畫面顯示完整文字（English 介面／中文介面）；畫面較窄時只顯示短字（EN／中文），字級跟著寬度收，更窄時拿掉地球圖示；
+        直式（手機、平板直拿）標題比較寬，兩側放不下：按鈕排在標題上方那一段留白裡（高度剛好是留白的高度），
+        留白最少 44px（原本最少 28px），標題和面板跟著往下讓一點。白底＝沒選、綠底＝目前的介面。 */
+html body:not(#v_) > .sis-lg{--fb:clamp(42px,6.4vh,58px);position:fixed;z-index:20;top:clamp(8px,1.6vh,18px);right:calc(clamp(8px,1.6vw,20px) + var(--fb) + clamp(6px,1vw,12px));height:var(--fb);display:flex;align-items:center;gap:clamp(4px,.6vw,8px);margin:0;white-space:nowrap;font:900 clamp(12px,calc(var(--fb)*.3),17px)/1 var(--sis-font)}
+html body:not(#v_) > .sis-lg button{display:flex;align-items:center;justify-content:center;gap:.35em;height:68%;box-sizing:border-box;margin:0;padding:0 .9em;font:inherit;border-radius:999px;border:2px solid #2f9e25;color:#23791a;background:#fffef4;box-shadow:0 3px 0 #d9b93c,0 6px 10px rgba(0,0,0,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body:not(#v_) > .sis-lg button.on{background:linear-gradient(#5ccb48,#2f9e25);color:#fff;border-color:#fff;box-shadow:0 3px 0 #1f7a18,0 6px 10px rgba(0,0,0,.14);cursor:default}
+html body:not(#v_) > .sis-lg button[data-m="en"]::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19M4.5 6.8h15M4.5 17.2h15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19M4.5 6.8h15M4.5 17.2h15'/%3E%3C/svg%3E") center/contain no-repeat}
+html body:not(#v_) > .sis-lg button .s{display:none}
+@media (max-width:1339px){ html body:not(#v_) > .sis-lg{font-size:min(clamp(12px,calc(var(--fb)*.3),17px),1.55vw)} html body:not(#v_) > .sis-lg button .l{display:none} html body:not(#v_) > .sis-lg button .s{display:inline} html body:not(#v_) > .sis-lg button{padding:0 .55em} }
+@media (max-width:699px){ html body:not(#v_) > .sis-lg{font-size:12px} html body:not(#v_) > .sis-lg button[data-m="en"]::before{content:none} html body:not(#v_) > .sis-lg button{padding:0 .7em} }
+@media (min-aspect-ratio:3/4) and (max-height:420px){ html body:not(#v_) > .sis-lg{align-items:flex-start} }
+@media (max-aspect-ratio:3/4){ html body:not(#v_):has(> .sis-lg){padding-top:clamp(44px,5vh,70px)} html body:not(#v_) > .sis-lg{height:calc(clamp(44px,5vh,70px) - clamp(8px,1.6vh,18px) - 4px);font-size:clamp(12px,1.7vh,17px)} html body:not(#v_) > .sis-lg button{height:100%;max-height:40px} }
+/* 全螢幕時（沒有左上「關閉課程」鈕的版本）右上多一顆紅色關閉鈕：語言切換再往左讓一格，不和它重疊 */
+html.sis-fs body:not(#v_):not(:has(#sisCloseL)) > .sis-lg{right:calc(clamp(8px,1.6vw,20px) + var(--fb)*2 + 12px + clamp(6px,1vw,12px))}
+
+/* B16 動畫配音「全部念完了」那一格：幾排按鈕之間原本沒有上下間距，「重新配音／關閉」直接貼在「做成影片」下面（壓到它的立體陰影），
+       下面那行說明也緊貼按鈕。每一排之間、按鈕折行時、說明文字上方都留出間距；按鈕字不換行。只動這一格，其他地方的 .row 不變。 */
+html body:not(#v_) .adfin > .row{row-gap:12px !important;column-gap:10px !important}
+html body:not(#v_) .adfin > div.row{margin-top:12px !important}
+html body:not(#v_) .adfin > div.row > .btn{flex:0 0 auto;max-width:100%;white-space:nowrap}
+html body:not(#v_) .adfin > p{margin-top:14px !important}
 
 /* B11 正式教案上課首頁（直式）：頂列放不下時按鈕會折到第二排，但頂列高度寫死 56px，第二排超出去、被下面的課次卡片蓋住。
        直式時頂列改成照內容長高（只有一排時仍是 56px，和原本一樣），下面的卡片區跟著往下讓。橫式、桌機不套用。 */
