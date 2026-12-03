@@ -2583,6 +2583,95 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app > p.mut{width:fit-content 
 html body:not(#_):not(#__):not(#___):has(> #top) #app:has(> .big3) > p.mut{align-self:center !important;margin-left:auto !important;margin-right:auto !important;text-align:center}
 /* B4 配音作業頁：影片區原本高度固定、影片只佔中間一條，改成照 16:9 用滿影片區的寬度。 */
 html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:block;width:100% !important;height:auto !important;max-height:none !important;aspect-ratio:16 / 9;object-fit:contain;background:#000;border-radius:12px}
+
+/* B12 手機直式：上課用每次課的步驟列原本是一條橫向捲動列，右邊的步驟被切掉一半。
+       改成每排四格往下排，全部步驟一次看得到；圖示和分鐘數排同一行以節省高度。 */
+@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:599px){
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:5px !important;overflow:visible !important;padding:2px 0 6px !important}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button{display:grid !important;grid-template-columns:auto auto;grid-template-rows:auto 1fr;justify-content:center;align-items:center;column-gap:4px;row-gap:1px;min-width:0 !important;max-width:none !important;width:auto !important;padding:4px 3px 4px !important;border-radius:13px;overflow:hidden}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > .ti{grid-column:1;grid-row:1;font-size:19px !important;line-height:1.1 !important}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > .ti img{width:22px !important;height:22px !important}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > small{grid-column:2;grid-row:1;font-size:10.5px !important;white-space:nowrap;line-height:1.1}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > span:not(.ti){grid-column:1 / -1;grid-row:2;align-self:center;display:block !important;white-space:normal !important;-webkit-line-clamp:unset !important;line-clamp:unset !important;font-size:11.5px !important;line-height:1.15 !important;min-height:2.3em;text-align:center;text-wrap:balance;overflow-wrap:break-word;overflow:visible !important;max-width:100%}
+}
+@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:359px){
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs{gap:4px !important}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button{padding:4px 1px 4px !important;column-gap:2px}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > small{font-size:9.5px !important}
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button > span:not(.ti){font-size:10.5px !important}
+}
+/* B12b 手機直式：上課用頂列的課次標題太長時被截成「…」，改成可排兩行 */
+@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:599px){
+  html body.cls:not(#b12_):not(#b12b_):not(#b12c_) > #top > .tt{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.15 !important;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+}
+/* B13 手機直式的角色選擇頁：頂列標題放不下被截成「See It and S…」，改成可排兩行、不截字 */
+@media (max-aspect-ratio:1/1) and (max-width:699px){
+  html body:not(#b13_):not(#b13b_):not(#b13c_):has(.big3) > #top > .tt{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;font-size:10.5px !important;line-height:1.12 !important;text-align:center;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+}
+
+/* B11 正式教案上課首頁（直式）：頂列放不下時按鈕會折到第二排，但頂列高度寫死 56px，第二排超出去、被下面的課次卡片蓋住。
+       直式時頂列改成照內容長高（只有一排時仍是 56px，和原本一樣），下面的卡片區跟著往下讓。橫式、桌機不套用。 */
+@media (max-aspect-ratio:1/1){
+  html body.lpcv.port:not(#_):not(#__) #app > .cv.cvh{grid-template-rows:auto minmax(0,1fr) !important}
+  html body.lpcv.port:not(#_):not(#__) #app > .cv.cvh > .cvt{height:auto !important;min-height:56px !important;padding-top:4px !important;padding-bottom:6px !important}
+}
+
+/* B10 上課版每次課上方那一排步驟按鈕：名稱原本照字數硬切成兩行（「暖身：單／字快閃」「創橋模／式英檢」），圖示和分鐘數又靠左，整排看起來很亂。
+       改成優先在「：」「·」和中英文之間的空格換行（單獨一段還是放不下才在段內平均折行）；
+       較長的名稱（例如「補救遊戲：甜甜圈 ing 四連」）原本第三行被裁掉，改成最多三行；圖示和分鐘數以按鈕中線對齊置中。 */
+@media (min-aspect-ratio:1/1){
+  html body.cls:not(#_):not(#__):not(#___):has(> #top) #app > .tabs > button > span:not(.ti){text-wrap:balance !important;-webkit-line-clamp:3 !important;line-clamp:3 !important;text-align:center !important;max-width:100%}
+}
+/* 名稱被頁面切成幾段（patch_tab_seg.py）：每段是不拆開的區塊，換行優先落在段與段之間；單獨一段放不下時才在段內平均折行 */
+html body.cls:not(#_):not(#__):not(#___):has(> #top) #app > .tabs > button > span > i.tsg{display:inline-block;font-style:normal;max-width:100%;text-wrap:balance;vertical-align:top}
+@media (min-aspect-ratio:1/1) and (max-height:760px){
+  html body.cls:not(#_):not(#__):not(#___):has(> #top) #app:has(> .tabs + .row + #stage) > .tabs > button{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;padding-left:1px !important;padding-right:1px !important;align-content:center !important}
+}
+
+/* B9 單字圖卡正面的單字：卡片是直向排列，單字這一行沒有限制寬度，長片語（S6 的 help my mother、the day after tomorrow……）
+      會整行超出卡片、蓋到隔壁，最右邊一欄還把頁面撐出橫向捲軸。頁面本來就有「放不下就自動縮字」的程式，
+      但因為這一行自己被撐寬了，程式量不到「放不下」。這裡把寬度限制在卡片內，縮字程式就會照常運作。 */
+html body:not(#_):not(#__):not(#___):has(> #top) #app .wcard .cf > .cw{max-width:100%;min-width:0;box-sizing:border-box;position:relative}
+/* 三個字以上的片語，頁面會在縮完字之後才自動補一顆 🔊，補上去又把那一行撐寬，🔊 被卡片切掉。
+   把這顆 🔊 放到單字左邊預留的 30px 空白裡（不佔那一行的寬度），縮字結果不受影響，🔊 也完整看得到。 */
+html body:not(#_):not(#__):not(#___):has(> #top) #app .wcard .cf > .cw > .asay{position:absolute !important;left:2px;top:50%;transform:translateY(-50%);margin:0 !important;font-size:13px !important;line-height:1.2 !important;padding:0 !important;width:24px !important;height:24px !important;min-width:0 !important;min-height:0 !important;background-size:contain !important}
+
+/* B8 上課版首頁「選擇第幾次課」的圖示（平板）：卡片寬度不到 130px 時圖示固定只佔卡片高度的 26%，
+      平板橫放時卡片只有七十幾像素高，圖示剩 17px，卡片裡卻還空著。改成圖示吃掉文字以外剩下的高度，卡片大小和排法都不動。
+      只在觸控裝置、而且不是手機（手機走 A12 的可捲動排法）時生效。 */
+@media (hover:none) and (pointer:coarse) and (min-width:600px) and (min-height:431px){
+  html body:not(#_):not(#__):not(#___):not(#hm_):not(#hm2_):not(#hm3_).cls:not(.lpcv):has(> #top) #app:has(> .row:first-child + .grid + h3 + .grid:last-child) > .grid:not(:last-child) .tile{justify-content:center}
+  html body:not(#_):not(#__):not(#___):not(#hm_):not(#hm2_):not(#hm3_).cls:not(.lpcv):has(> #top) #app:has(> .row:first-child + .grid + h3 + .grid:last-child) > .grid:not(:last-child) .tile .ic{flex:1 1 0 !important;height:auto !important;min-height:0 !important;max-height:64cqh !important;width:100% !important;margin:0 0 2cqh !important;position:relative !important;display:block !important;overflow:hidden !important}
+  html body:not(#_):not(#__):not(#___):not(#hm_):not(#hm2_):not(#hm3_).cls:not(.lpcv):has(> #top) #app:has(> .row:first-child + .grid + h3 + .grid:last-child) > .grid:not(:last-child) .tile .ic > img{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;object-fit:contain !important}
+  html body:not(#_):not(#__):not(#___):not(#hm_):not(#hm2_):not(#hm3_).cls:not(.lpcv):has(> #top) #app:has(> .row:first-child + .grid + h3 + .grid:last-child) > .grid:not(:last-child) .tile :is(b,small){flex:none !important}
+}
+/* 手機：同一排卡片，圖示由 44/46px 放大到 58px，卡片跟著加高（頁面本來就是往下捲的） */
+@media (hover:none) and (pointer:coarse) and (max-width:599px), (hover:none) and (pointer:coarse) and (max-height:430px){
+  html body:not(#_):not(#__):not(#___):not(#hm_):not(#hm2_):not(#hm3_).cls:not(.lpcv):has(> #top) #app:has(> .row:first-child + .grid + h3 + .grid:last-child) > .grid:not(:last-child){grid-auto-rows:minmax(108px,auto) !important}
+  html body:not(#_):not(#__):not(#___):not(#hm_):not(#hm2_):not(#hm3_).cls:not(.lpcv):has(> #top) #app:has(> .row:first-child + .grid + h3 + .grid:last-child) > .grid:not(:last-child) > .tile > .ic{height:58px !important}
+}
+/* 手機直式一列四張，「第 N 次 · 第 N 週」和課名各會折成兩行，原本最後一行會掉到卡片外面；卡片高度改成放得下兩行＋兩行 */
+@media (hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:599px){
+  html body:not(#_):not(#__):not(#___):not(#hm_):not(#hm2_):not(#hm3_).cls:not(.lpcv):has(> #top) #app:has(> .row:first-child + .grid + h3 + .grid:last-child) > .grid:not(:last-child){grid-auto-rows:130px !important}
+}
+/* B5b 身分選擇頁（直式）。平板直拿：名稱字級跟著寬度收，最長的「正式教案上課（含遊戲工具）」維持一行，圖示才不會被擠小。
+   手機直拿：卡片很窄，圖示和名稱並排在第一列、說明整列排在下面、播放鍵在最後一列，說明才放得完。 */
+@media (max-aspect-ratio:1/1) and (min-width:700px){
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile b{font-size:clamp(15px,2.9vw,22px) !important;white-space:nowrap}
+}
+/* 手機直式：卡片太窄，說明小字怎麼排都會被切到或擠成一團，依使用者指示整段隱藏，只留圖示、名稱、播放鍵（置中直排）。 */
+@media (max-aspect-ratio:1/1) and (max-width:699px){
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile small{display:none !important}
+  /* 名稱有一行的也有兩行的：一律留兩行的高度（文字在其中置中），四張卡的圖示才會一樣大、對齊 */
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile{padding-top:clamp(6px,1.2vh,14px) !important}
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile .ic{max-height:clamp(60px,12vh,104px) !important;min-height:34px !important}
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile b{font-size:clamp(15px,4.6vw,20px) !important;line-height:1.2 !important;min-height:2.4em !important;display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+}
+/* 手機直式而且畫面較矮（瀏覽器上下列佔掉高度的 iPhone）：名稱字級略縮、卡片上下留白收一點，把高度讓給圖示 */
+@media (max-aspect-ratio:1/1) and (max-width:699px) and (max-height:720px){
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile{padding-top:4px !important;padding-bottom:6px !important;row-gap:2px !important;gap:2px !important}
+  html body:not(#_):not(#__):not(#___):not(#b5b_):has(#app > .big3) #app > .big3:not(.old) .tile b{font-size:15px !important;line-height:1.15 !important;min-height:2.3em !important}
+}
 /* B7 直接壓在天空／草地背景上的說明文字，補上跟內容一樣寬的淺色底，字才不會被背景吃掉 */
 html body:not(#_):not(#__):not(#___):has(> #top) #app > .anhd > div:has(> b),html body:not(#_):not(#__):not(#___):has(> #top) #app > .adub > .adl > .mut,html body:not(#_):not(#__):not(#___):has(> #top) #app > .anall > .row > #anat,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrqz > .wrqh > span,html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axz,html body:not(#_):not(#__):not(#___):has(> #top) #app > .axw > .axtop > .axcount,html body:not(#_):not(#__):not(#___):has(> #top) #app > .pbody > .psub,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrl > .wrmsg{background:rgba(255,253,243,.92) !important;box-shadow:0 2px 0 rgba(120,150,60,.25);border-radius:18px !important;padding:4px 14px !important;box-sizing:border-box;max-width:100%}
 html body:not(#_):not(#__):not(#___):has(> #top) #app > .adub > .adl > .mut,html body:not(#_):not(#__):not(#___):has(> #top) #app > .wrl > .wrmsg{width:fit-content !important;margin-left:auto !important;margin-right:auto !important}
@@ -2603,7 +2692,7 @@ html:not(#_) body:has(> #sisLogin) > #fsb{z-index:2147483001 !important;visibili
 html body.cv-off:not(#_):has(> #cover):has(> .uicov > .fsbtn) > #top{padding-right:calc(var(--lw) + var(--lf)*2.85 + max(16px,var(--sr)) + 4px) !important}
 /* B5 身分選擇頁（四張卡一列）：圖示原本被寬度上限壓到很小。改成圖示吃掉卡片裡文字以外的空間（有上限，四張一樣大），
    名稱和說明不再被壓縮裁切；卡片底部留給播放鍵的空間不變，所以圖示、文字都不會疊到播放鍵。 */
-@media (min-aspect-ratio:1/1) and (min-height:561px){
+@media (min-aspect-ratio:1/1) and (min-height:561px), (max-aspect-ratio:1/1){
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile{justify-content:center !important}
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile .ic{flex:1 1 0 !important;width:100% !important;max-width:none !important;height:auto !important;min-height:44px !important;max-height:clamp(84px,19vh,200px) !important}
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile b{flex:none !important}
@@ -2611,6 +2700,16 @@ html body.cv-off:not(#_):has(> #cover):has(> .uicov > .fsbtn) > #top{padding-rig
   /* 播放鍵改成排在卡片內容的最後一列（不再浮在卡片底部上面）：不管裝置的字體多大、說明換成幾行，文字和圖示都不可能疊到播放鍵；空間真的不夠時先縮圖示 */
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile{padding-bottom:clamp(8px,1.6vh,16px) !important}
   html body:not(#_):not(#__):not(#___):has(#app > .big3) #app > .big3:not(.old) .tile::after{position:static !important;transform:none !important;flex:none !important;margin-top:auto !important}
+}
+/* B5c 橫式大螢幕（桌機全螢幕、超寬螢幕）：卡片很高時圖示被 19vh 的上限擋住，剩下的空白全部擠在說明文字和播放鍵中間。
+   橫式把圖示上限略放寬到 22vh（30vh 試過，圖示過大），放寬後還有多的空白就上下平均分（圖示上方、播放鍵上方各一半），不再集中在同一處。 */
+@media (min-aspect-ratio:1/1) and (min-height:561px){
+  html body:not(#_):not(#__):not(#___):not(#b5c_):has(#app > .big3) #app > .big3:not(.old) .tile .ic{max-height:clamp(84px,22vh,230px) !important;margin-top:auto !important}
+  html body:not(#_):not(#__):not(#___):not(#b5c_):has(#app > .big3) #app > .big3:not(.old) .tile::after{margin-top:auto !important}
+}
+/* 四張卡的說明行數不同（一到三行），空白平均分之後圖示和名稱會一張高一張低。畫面夠高時把說明一律留三行的高度，四張卡的圖示、名稱、播放鍵就對齊在同一條線上。 */
+@media (min-aspect-ratio:1/1) and (min-height:700px){
+  html body:not(#_):not(#__):not(#___):not(#b5c_):has(#app > .big3) #app > .big3:not(.old) .tile small{min-height:3.9em !important;min-height:3lh !important;flex:none !important}
 }
 /* A18 配音頁：手機橫拿時影片照寬度算會比螢幕還高，改成照螢幕高度算、置中；上課用頁手機直拿時台詞被按鈕擠成一字一行，改成台詞一行、按鈕下一行。 */
 @media (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:430px){
