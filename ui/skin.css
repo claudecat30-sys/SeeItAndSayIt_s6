@@ -2608,6 +2608,17 @@ html body:not(#_):not(#__):not(#___):has(> #top) #app #dmed > video.vid{display:
 @media (max-aspect-ratio:1/1) and (max-width:699px){
   html body:not(#b13_):not(#b13b_):not(#b13c_):has(.big3) > #top > .tt{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;font-size:10.5px !important;line-height:1.12 !important;text-align:center;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
 }
+/* B14 手機直式的遊戲介紹卡：內容比卡片高，最下面的「開始遊戲」被裁掉看不到。
+       只在手機直式：主角圖可以縮小讓出位置，卡片高度不超過看得到的畫面；真的還放不下時卡片可捲動、按鈕貼在底部。 */
+@media (orientation:portrait) and (max-width:599px){
+  html body:not(#g1_):not(#g1b_) .gzs.port .gzintro{align-items:flex-start !important}
+  html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzib{overflow:auto !important;max-height:min(100%,calc(100dvh - 136px)) !important}
+  html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzih{flex:0 1 220px !important;height:auto !important;min-height:96px !important;position:relative;padding:0 !important}
+  html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzih img{position:absolute;left:0;top:8px;width:100% !important;height:calc(100% - 8px) !important;max-height:none !important;object-fit:contain;object-position:50% 100%}
+  html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzit{flex:0 0 auto !important;padding:12px 16px 14px !important;gap:6px !important}
+  html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzstory{line-height:1.55 !important;padding:.55em .9em !important}
+  html body:not(#g1_):not(#g1b_) .gzs.port .gzintro .gzgo{position:sticky;bottom:8px;z-index:2}
+}
 
 /* B11 正式教案上課首頁（直式）：頂列放不下時按鈕會折到第二排，但頂列高度寫死 56px，第二排超出去、被下面的課次卡片蓋住。
        直式時頂列改成照內容長高（只有一排時仍是 56px，和原本一樣），下面的卡片區跟著往下讓。橫式、桌機不套用。 */
