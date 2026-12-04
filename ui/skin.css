@@ -2671,6 +2671,12 @@ html body:not(#v_) .adfin > p{margin-top:14px !important}
   html body:not(#v_):has(.adub:not(.anfull)){height:auto !important;min-height:100vh;min-height:100dvh}
 }
 
+/* B18 遊戲進行中的舞台（.gzs）：遊戲程式用「整個視窗寬、標題列以下的整個高度」來排場景、題目區和計分列，
+       頁面自己也寫了 body.gzon #app{padding:0}。但新版外觀替一般內頁加的四周留白比它優先，
+       舞台因此被往右、往下推，右邊和下面超出畫面被切掉（題目區、場景右緣都少一截），底下還多出捲軸。
+       遊戲進行中把這個留白拿掉，舞台回到程式預期的位置。遊戲選單頁（.gzm）不受影響。 */
+html body.gzon:not(#_):not(#__):not(#___):not(#gz_):not(#gz2_):not(#gz3_) #app:has(> .gzs){padding:0 !important;margin:0 !important;max-width:none !important}
+
 /* B11 正式教案上課首頁（直式）：頂列放不下時按鈕會折到第二排，但頂列高度寫死 56px，第二排超出去、被下面的課次卡片蓋住。
        直式時頂列改成照內容長高（只有一排時仍是 56px，和原本一樣），下面的卡片區跟著往下讓。橫式、桌機不套用。 */
 @media (max-aspect-ratio:1/1){
