@@ -3944,7 +3944,7 @@ function dubView(k){const d=DUB[k];if(!d)return dubList();setTop('配音：'+d.t
  <div class="row" style="margin-top:8px"><label class="btn sm sec">🎞️ 選本課動畫影片<input type="file" accept="video/*" id="vf" hidden></label><button class="btn sm" id="pall">▶ 播放我的配音</button><button class="btn sm acc" id="mix">合成並傳給老師</button></div></div>
  <div class="card dlg">${d.lines.map((l,j)=>`<div class="ln"><b>${j+1}</b><span class="tx en">${esc(l)}</span>${sayB(l)}${recBtn('dub_'+k+'_'+j)}</div>`).join('')}</div>`;
  $('#vf').onchange=e=>{const f=e.target.files[0];if(f)$('#dmed').innerHTML=`<video class="vid" src="${URL.createObjectURL(f)}" controls muted playsinline></video>`};/*dubBuiltin*/{const _a=(typeof ANIM!=='undefined'?ANIM:[]).find(a=>a.t===d.t&&a.f);if(_a){const _l=$('#vf').closest('label');if(_l)_l.onclick=e=>{e.preventDefault();/*dubGo*/stopAll();location.hash='#an/'+_a.id}}}/*/dubBuiltin*/
- const blobs=()=>d.lines.map((_,j)=>REC.store['dub_'+k+'_'+j]).filter(Boolean);
+ /*dubNoVid*/if(ROLE==='stu'&&!(typeof ANIM!=='undefined'?ANIM:[]).find(a=>a.t===d.t&&a.f)){const _h=$('#vf')&&$('#vf').closest('label');if(_h)_h.style.display='none'}const blobs=()=>d.lines.map((_,j)=>REC.store['dub_'+k+'_'+j]).filter(Boolean);
  $('#pall').onclick=async()=>{const bs=blobs();if(!bs.length)return toast('還沒有錄音');const v=$('#dmed video');if(v){v.currentTime=0;v.play()}for(const b of bs){await REC.playBlob(b)}};
  $('#mix').onclick=async()=>{const bs=blobs();if(bs.length<d.lines.length)return toast(`還有 ${d.lines.length-bs.length} 句沒錄`);
   try{const wav=await concatWav(bs);const file=new File([wav],`配音_${d.t}.wav`,{type:'audio/wav'});addRec({id:'dub_'+k,t:'配音 '+d.t,s:100,m:100});
