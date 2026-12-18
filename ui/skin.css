@@ -2937,3 +2937,6 @@ html body.cls:has(> #top) #app > .tabs > button:hover .ti{animation:sis-wig .6s 
    （其他內容頁「比畫面短就置中」的規則不動）。使用者 2026-12-04 指定。 */
 html body:not(.cls):has(> #top) #app:has(> .cbar){justify-content:flex-start}
 /*</INNER>*/
+
+/* 登入畫面的標題：title.webp 下緣被切掉一塊（原圖緞帶的位置），改用切得乾淨的 title_main_tight.webp。框的大小不變，下面的「請登入 · Please log in」不會移動。S7–S12 簡體 2026-12-17 同一條；繁體 S1–S6 2026-12-18 補上。 */
+html #sisLogin h1{background-image:url(title_main_tight.webp)}
