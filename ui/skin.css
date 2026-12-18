@@ -1381,6 +1381,27 @@ html body .paper.pp1 > .sec.ppon{margin-bottom:10px}
   html body .paper.pp1 > .ppnav{flex:1 1 320px;margin:0;position:static}
 }
 html body .paper.pp1 > .row:not(.card){flex-wrap:wrap;justify-content:center;gap:8px}
+/* 測驗紙切換列在窄螢幕排不下一列（2026-12-10）：中間「第幾大題」會被兩顆按鈕蓋住，上課頁／教案頁（字較大）按鈕還會超出畫面。
+   直式窄螢幕（一般頁 459 以下、上課頁／教案頁 600 以下）：「第幾大題」在上、兩顆按鈕在下各佔一半。
+   橫式：一般頁寬 820 以下時切換列排不下就自己佔一列；上課頁／教案頁寬 1023 以下時按鈕字縮小、不設最小寬度 */
+@media (max-width:459px){
+  html body .paper.pp1 > .ppnav{flex-wrap:wrap;gap:6px 10px;border-radius:22px}
+  html body .paper.pp1 > .ppnav > .ppm{order:-1;flex:1 1 100%}
+  html body .paper.pp1 > .ppnav > .btn{flex:1 1 0;min-width:0;font-size:clamp(13px,4.4vw,16px);padding-left:8px;padding-right:8px}
+}
+@media (min-width:460px) and (max-width:600px){
+  html body.cls .paper.pp1 > .ppnav{flex-wrap:wrap;gap:6px 10px;border-radius:22px}
+  html body.cls .paper.pp1 > .ppnav > .ppm{order:-1;flex:1 1 100%}
+  html body.cls .paper.pp1 > .ppnav > .btn{flex:1 1 0;min-width:0;font-size:16px;padding-left:8px;padding-right:8px}
+}
+@media (min-aspect-ratio:11/10) and (min-width:601px) and (max-width:820px){
+  html body:not(.cls) .paper.pp1 > .ppnav{flex:1 1 410px}
+}
+@media (min-aspect-ratio:11/10) and (min-width:601px) and (max-width:1023px){
+  html body.cls .paper.pp1 > .ppnav{flex:1 1 380px}
+  html body.cls .paper.pp1 > .ppnav > .btn{min-width:0;font-size:16px;padding-left:10px;padding-right:10px}
+  html body.cls .paper.pp1 > .ppnav > .ppm{flex:none}
+}
 /* 頁面原本有一條「.paper .sec 寬度 100%」是給大題用的，但次要按鈕的類別也叫 sec，會被一起撐成整排寬；按鈕一律還原成自己的寬度 */
 html body .paper .btn.sec,html body .paper button.sec{width:auto !important;display:inline-flex;align-items:center;justify-content:center;break-inside:auto}
 /* 字母教學的影片：寬度用滿左欄，只在高度放不下時才縮小（上一版誤用影片原始大小，所以變小了） */
@@ -2911,4 +2932,8 @@ html body.cls:has(> #top) #app > .tabs > button:hover .ti{animation:sis-wig .6s 
   html body.cls:has(> #top) #app > .tabs > button > span:not(.ti){display:block;font-size:clamp(10px,1.7vh,14px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html body.cls:has(> #top) #app > .tabs > button > small{display:block;font-size:clamp(9px,1.4vh,12px);color:#7a5a2a;white-space:nowrap}
 }
+
+/* 單字圖卡、常用句型的卡片頁（#app 最上面是工具列 .cbar）：卡片少、內容比畫面短時也從頂部往下排，不要整塊置中
+   （其他內容頁「比畫面短就置中」的規則不動）。使用者 2026-12-04 指定。 */
+html body:not(.cls):has(> #top) #app:has(> .cbar){justify-content:flex-start}
 /*</INNER>*/
