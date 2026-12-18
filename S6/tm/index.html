@@ -235,7 +235,7 @@ details.op summary{cursor:pointer;font-weight:800;color:var(--g2);padding:10px 4
 <script>/* 全螢幕：換頁後瀏覽器會自動退出，這裡在第一次點擊時回到全螢幕（只在使用者按過「全螢幕」時） */
 (function(){var el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq||window.top!==window)return;
 var on=function(){return !!(document.fullscreenElement||document.webkitFullscreenElement)};
-var want=function(){try{return localStorage.getItem('dino_nofs')==='0'}catch(e){return false}};
+var want=function(){try{return localStorage.getItem('dino_nofs')!=='1'}catch(e){return true}};
 var set=function(v){try{localStorage.setItem('dino_nofs',v)}catch(e){}};
 var go=function(){try{var p=rq.call(el,{navigationUI:'hide'});p&&p.catch&&p.catch(function(){})}catch(e){}};
 var lab=function(){var b=document.getElementById('fsb');if(b){b.textContent=on()?'🗗':'⛶';b.classList.toggle('on',on())}};

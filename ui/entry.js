@@ -42,7 +42,7 @@
     /* 標題下方的版本列：只放「老師完整版」字樣，置中、貼近標題緞帶（使用者 12/3 最後指定：字樣在標題下方，語言切換在右上角全螢幕鈕旁）。
        介面語言切換放在右上角、全螢幕切換鈕的左邊（.sis-lg，直接掛在 body 底下，位置固定，不佔版面也不蓋到別的東西）；
        和各級封面右上角的切換是同一個設定，選了之後各級頁面都跟著換。畫面窄時按鈕只顯示短字（EN／中文）。 */
-    var zh = false; try { zh = localStorage.getItem('dino_ui') === 'zh'; } catch (e2) {}
+    var zh = true; try { zh = localStorage.getItem('dino_ui') !== 'en'; } catch (e2) {}
     if (!grid.querySelector('.sis-ver')) {
       var v = document.createElement('div'); v.className = 'sis-ver' + (zh ? ' zh' : '');
       v.innerHTML = '<span class="tag">' + (zh ? '老師完整版' : 'Teacher Full Version') + '</span>';
