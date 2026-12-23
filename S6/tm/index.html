@@ -451,5 +451,55 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
  vol(v,h[1]!==undefined&&h[1]!==''?+h[1]:-1)}
 addEventListener('hashchange',()=>{route();setTimeout(setPall,400)});route();setTimeout(setPall,600);
 </script>
-</body>
+<!--SIS_ENUI--><script>
+/* 英文介面（dino_ui='en'）才動作；中文模式第一行就結束。由 _work_prerec\patch_en_book_tm_20261223.js 放進來，不要手改。 */
+(function ENGINE(C) {
+  try { if (localStorage.getItem('dino_ui') !== 'en') return; } catch (e) { return; }
+  var D = C.D, RX = C.RX || [], CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
+  var SPLIT = /^([^\u3400-\u9fff\uf900-\ufaff]*?)([\u3400-\u9fff\uf900-\ufaff][\s\S]*[\u3400-\u9fff\uf900-\ufaff]|[\u3400-\u9fff\uf900-\ufaff])([^\u3400-\u9fff\uf900-\ufaff]*)$/;
+  function look(t) { var ns = [], k = t.replace(/\d+/g, function (m) { ns.push(m); return '#'; }); if (!Object.prototype.hasOwnProperty.call(D, k)) return null; var i = 0; return D[k].replace(/#/g, function () { return ns[i] !== undefined ? ns[i++] : '#'; }); }
+  function core(s) {
+    var r = look(s); if (r !== null) return r;
+    var m = s.match(SPLIT);
+    if (m) { r = look(m[2]); if (r !== null) return m[1] + r + m[3]; r = look((m[2] + m[3]).trim()); if (r !== null) return m[1] + r; r = look((m[1] + m[2]).trim()); if (r !== null) return r + m[3]; }
+    return rx(s);
+  }
+  function rx(s) { for (var i = 0; i < RX.length; i++) { var x = RX[i][0].exec(s); if (x) { var r = RX[i][1](x, T); if (r != null) return r; } } return null; }
+  /* 題目是內容：只有整段和對照表（或句型）相同才換，不做「去掉頭尾符號再查」「拆開逐段查」 */
+  function exact(s) { var r = look(s); return r !== null ? r : rx(s); }
+  function tr(s) {
+    var r = core(s); if (r !== null) return r;
+    var ps = s.split(/( · |：)/); if (ps.length < 2) return null;
+    var out = '';
+    for (var i = 0; i < ps.length; i++) { var p = ps[i]; if (p === '：') { out += ': '; continue; } if (!CJK.test(p)) { out += p; continue; } var q = core(p.trim()); if (q === null) return null; out += p.match(/^\s*/)[0] + q + p.match(/\s*$/)[0]; }
+    return out.replace(/: $/, ':');
+  }
+  function T(t) { var s = String(t), r = tr(s.trim()); return r === null ? s : r; }
+  function sec(s) { var M = window.TMD; if (!M) return null; for (var v in M) { var S = M[v]; for (var i = 0; i < S.length; i++) if (S[i].z === s && S[i].t) return S[i].t; } return null; }
+  function doText(n) {
+    var p = n.parentElement, t = n.nodeValue; if (!p || !t || !CJK.test(t)) return;
+    if (p.closest('script,style,textarea,[data-keepzh]') || C.skip(p)) return;
+    var s = t.trim(), r = C.EXACT && p.closest(C.EXACT) ? exact(s) : tr(s); if (r === null && C.SEC && p.closest(C.SEC)) r = sec(s); if (r === null) return;
+    n.nodeValue = t.match(/^\s*/)[0] + r + t.match(/\s*$/)[0];
+    /* 教師手冊的頁首：中文標題旁本來就附英文原名，換成英文後兩個一樣，把重複的那個藏起來 */
+    if (C.DUP && p.matches(C.DUP)) { var a = [n.nextElementSibling, p.nextElementSibling]; for (var i = 0; i < 2; i++) if (a[i] && a[i].textContent.trim() === r) a[i].style.display = 'none'; }
+  }
+  function doAttr(e) { if (!e.getAttribute) return; for (var i = 0; i < 2; i++) { var a = i ? 'title' : 'placeholder', v = e.getAttribute(a); if (v && CJK.test(v)) { var r = tr(v.trim()); if (r !== null) e.setAttribute(a, r); } } }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root); if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), ns = [], n; while ((n = w.nextNode())) if (CJK.test(n.nodeValue)) ns.push(n); ns.forEach(doText);
+    doAttr(root); var es = root.querySelectorAll('[title],[placeholder]'); for (var i = 0; i < es.length; i++) doAttr(es[i]);
+  }
+  /* 英文字比中文長：只在英文介面加幾條版面規則，免得字被擠出畫面 */
+  if (C.CSS) { var st = document.createElement('style'); st.setAttribute('data-sis-enui', ''); st.textContent = C.CSS; (document.head || document.documentElement).appendChild(st); }
+  window.SIS_T = T;
+  ['alert', 'confirm', 'prompt'].forEach(function (k) { var f = window[k]; if (typeof f === 'function') window[k] = function (t, d) { return f.call(window, T(t), d); }; });
+  if (C.canvas && window.CanvasRenderingContext2D) { var ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t) { var a = arguments; if (typeof t === 'string' && CJK.test(t)) a[0] = T(t); return ft.apply(this, a); }; }
+  var dt = tr(document.title.trim()); if (dt !== null) document.title = dt;
+  if (!document.body) return;
+  walk(document.body);
+  new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === 'characterData') doText(m.target); else if (m.type === 'attributes') doAttr(m.target); else for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]); } })
+    .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder'] });
+})({D:{"See It and Say It 教師手冊":"See It and Say It · Teacher's Manual","教師手冊":"Teacher's Manual","See It and Say It · 教師手冊 S#":"See It and Say It · Teacher's Manual S#","See It and Say It · 教師手冊":"See It and Say It · Teacher's Manual","S# · 第 # 級":"S# · Level #","第 # 級":"Level #","第 # 級 · # 課":"Level # · # classes","第 # 課":"Class #","第 # 課 · S#":"Class # · S#","教學指引":"Teaching Guide","每課教案":"Lesson Plans","解答與附錄":"Answers & Appendix","上一課":"Previous","下一課":"Next","本課目標":"Class Goals","# 分鐘":"# min","總時間 # 分鐘":"Total # min","數位教學路徑":"Digital Teaching Guide","原書頁面":"Original pages","顯示英文原文":"Show English","隱藏英文原文":"Hide English","搜尋本級內容…":"Search this level…","找不到相關內容":"No results","本級課程總覽":"Class Overview","請選擇級數":"Choose a level","共 # 級 · 每級 # 課":"# levels · # classes each","複習日":"Review Day","測驗日":"Test Day","活動日":"Activity Day","點頁面可放大":"Tap a page to zoom","全部朗讀":"Read all","觸控一體機":"Touchscreen","中英":"ZH/EN","中文翻譯":"Chinese translation","切換中文版":"Switch to Chinese","本級中文翻譯製作中，尚未翻譯的段落暫以英文原文顯示。":"The Chinese translation for this level is in progress; passages not yet translated are shown in English."},RX:[],skip:function (p) { return !!(p.closest('.en,.gf,.bb,.dtg span,.sr>div') || (p.closest('.say') && !p.closest('.sp')) || p.matches('.flow button')); },SEC:".si .tx,.gi,#tt,.ch h2,.sr b,.cc .ti",DUP:".ch h2",CSS:""});
+</script><!--/SIS_ENUI--></body>
 </html>
